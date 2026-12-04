@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAP Dev Hub: MCPs, Skills, Agents and Docs</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#5d6b7c;--line:#dde2e8;--accent:#0a6ed1;--chip:#e8f1fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#18202a;--text:#e8edf3;--muted:#9aa8b8;--line:#2a3544;--accent:#5eaaf5;--chip:#1d3047;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#18202a;--text:#e8edf3;--muted:#9aa8b8;--line:#2a3544;--accent:#5eaaf5;--chip:#1d3047;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+h2{font-size:1.15rem;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card a.t{color:var(--accent);font-weight:600;text-decoration:none;word-break:break-word}
+.card a.t:hover{text-decoration:underline}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{background:var(--chip);color:var(--accent);font-size:.72rem;padding:2px 8px;border-radius:999px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin:0}
+.snip{position:relative}
+.snip button{position:absolute;top:8px;right:8px}
+.empty{color:var(--muted);display:none}
+footer{margin-top:32px;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+<h1>SAP Dev Hub</h1>
+<p class="sub">MCPs, skills, agents and documentation for developers working with CAP, UI5, Fiori and HANA.</p>
+
+<div class="bar">
+<input type="search" id="q" placeholder="Search (e.g. cap, hana, linter...)" aria-label="Search">
+<div class="chips" id="chips"></div>
+</div>
+
+<h2>Quick setup (mcp.json)</h2>
+<div class="snip"><button class="chip" id="copy">Copy</button>
+<pre id="cfg">{
+  "mcpServers": {
+    "cds-mcp":  { "command": "npx", "args": ["-y", "@cap-js/mcp-server"] },
+    "ui5":      { "command": "npx", "args": ["-y", "@ui5/mcp-server"] },
+    "fiori-mcp":{ "command": "npx", "args": ["--yes", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"] },
+    "hana-cli": { "command": "npx", "args": ["-y", "-p", "hana-cli", "hana-cli-mcp"] }
+  }
+}</pre></div>
+<p class="sub" style="margin-top:8px">Claude Code: <code>claude mcp add cds-mcp -- npx -y @cap-js/mcp-server</code>. hana-cli reads its connection from <code>default-env.json</code> (use <code>hana-cli connect</code>).</p>
+
+<div id="out"></div>
+<p class="empty" id="empty">No results.</p>
+
+<footer>Links checked in December 2026. Always check each repository README for versions and changes.</footer>
+</main>
+<script>
+var D=[
+["MCP","CAP MCP Server","https://github.com/cap-js/mcp-server","Searches CDS models and the CAP documentation (Node.js and Java). Package @cap-js/mcp-server.",["CAP"]],
+["MCP","UI5 MCP Server","https://github.com/UI5/mcp-server","UI5 linter, manifest validation, app scaffolding, API reference and integration cards.",["UI5"]],
+["MCP","Fiori MCP Server","https://github.com/SAP/open-ux-tools/tree/main/packages/fiori-mcp-server","Generates and modifies Fiori elements apps on top of CAP projects. Package @sap-ux/fiori-mcp-server.",["Fiori","CAP"]],
+["MCP","UI5 Web Components MCP","https://github.com/UI5/webcomponents-mcp-server","API, guidelines and docs for UI5 Web Components.",["UI5"]],
+["MCP","hana-cli MCP (SAP Samples)","https://github.com/SAP-samples/hana-developer-cli-tool-example","The hana-cli MCP: inspect objects, compare schemas and query HANA Cloud.",["HANA"]],
+["MCP","hana-cli MCP for VS Code","https://github.com/SAP-samples/hana-cli-vscode-mcp","Extension that registers the hana-cli MCP automatically (Copilot agent mode and others).",["HANA"]],
+["MCP","hana-mcp-server (community)","https://github.com/hatrigt/hana-mcp-server","MCP for SAP HANA and HANA Cloud: list tables, procedures, calculation views. Community project, review its security before use.",["HANA"]],
+["MCP","SAP MCP server catalog","https://github.com/marianfoo/sap-ai-mcp-servers","Curated list of MCP servers, skills and agents in the SAP ecosystem.",["General"]],
+["Skills","CAP Agentic Engineered","https://github.com/SAP-samples/cap-agentic-engineered","Reusable AGENTS.md with MCP routing and SAP skills for CAP and Fiori elements.",["CAP","Fiori"]],
+["Skills","hana-cli plugin for Claude Code","https://github.com/SAP-samples/hana-cli-claude-plugin","Claude Code plugin: run <code>/plugin install</code> with the repository URL.",["HANA"]],
+["Agents","fiori-dev (community)","https://github.com/codingwithsijas/fiori-dev","Claude Code plugins with fiori-frontend-dev and cap-service-explorer agents, using the CAP, UI5 and Fiori MCPs.",["Fiori","UI5","CAP"]],
+["Docs","CAP: official documentation","https://cap.cloud.sap/docs/","CDS, services, handlers, Node.js and Java, BTP deployment.",["CAP"]],
+["Docs","cap-js repositories","https://github.com/cap-js","Plugins and databases (SQLite, HANA, Postgres), attachments, telemetry and more.",["CAP"]],
+["Docs","cloud-cap-samples","https://github.com/SAP-samples/cloud-cap-samples","Official CAP samples: bookshop, reviews, orders.",["CAP"]],
+["Docs","SAPUI5 SDK / Demo Kit","https://ui5.sdk.sap.com","API reference, samples and guides for SAPUI5.",["UI5"]],
+["Docs","OpenUI5 SDK","https://sdk.openui5.org","Open source SDK with API reference and samples.",["UI5"]],
+["Docs","UI5 Web Components","https://sap.github.io/ui5-webcomponents/","Web components that work with any framework.",["UI5"]],
+["Docs","UI5 GitHub organization","https://github.com/UI5","UI5 Tooling, linter, openui5, webcomponents.",["UI5"]],
+["Docs","Fiori Design Guidelines","https://experience.sap.com/fiori-design-web/","UX patterns, floorplans and components for SAP Fiori.",["Fiori"]],
+["Docs","SAP Fiori tools","https://help.sap.com/docs/SAP_FIORI_tools","Application Generator, Page Editor, Guided Development and preview.",["Fiori"]],
+["Docs","open-ux-tools","https://github.com/SAP/open-ux-tools","Open source code of the Fiori tools and the Fiori MCP server.",["Fiori"]],
+["Docs","SAP HANA Cloud","https://help.sap.com/docs/hana-cloud","SQL reference, administration, vector engine, JSON and more.",["HANA"]],
+["Docs","hana-cli documentation","https://sap-samples.github.io/hana-developer-cli-tool-example/","CLI for HANA development and its MCP integration.",["HANA"]],
+["Docs","SAP Developers (tutorials)","https://developers.sap.com","Tutorials, missions and learning journeys for CAP, Fiori and HANA.",["General"]],
+["Docs","SAP Community","https://community.sap.com","Blogs, questions and announcements. Follow the CAP, UI5, Fiori and HANA tags.",["General"]],
+["Docs","Model Context Protocol","https://modelcontextprotocol.io","MCP specification and SDKs.",["General"]]
+];
+var T=["MCP","Skills","Agents","Docs"],L={MCP:"MCP servers",Skills:"Skills and plugins",Agents:"Agents",Docs:"Documentation and repositories"};
+var f="All",chips=document.getElementById("chips"),out=document.getElementById("out"),q=document.getElementById("q"),em=document.getElementById("empty");
+["All"].concat(T).forEach(function(n){var b=document.createElement("button");b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",n===f);b.onclick=function(){f=n;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.textContent===f)});r()};chips.appendChild(b)});
+function r(){var s=q.value.toLowerCase(),h="",n=0;
+T.forEach(function(t){if(f!=="All"&&f!==t)return;
+var it=D.filter(function(d){return d[0]===t&&(d[1]+" "+d[3]+" "+d[4].join(" ")).toLowerCase().indexOf(s)>-1});
+if(!it.length)return;n+=it.length;
+h+="<h2>"+L[t]+"</h2><div class='grid'>"+it.map(function(d){return "<div class='card'><a class='t' href='"+d[2]+"' target='_blank' rel='noopener noreferrer'>"+d[1]+"</a><p>"+d[3]+"</p><div class='tags'>"+d[4].map(function(x){return "<span class='tag'>"+x+"</span>"}).join("")+"</div></div>"}).join("")+"</div>"});
+out.innerHTML=h;em.style.display=n?"none":"block"}
+q.oninput=r;r();
+document.getElementById("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText(document.getElementById("cfg").textContent).then(function(){b.textContent="Copied"},function(){b.textContent="Select and copy"})}catch(e){b.textContent="Select and copy"}setTimeout(function(){b.textContent="Copy"},1800)};
+</script>
+</body>
+</html>
