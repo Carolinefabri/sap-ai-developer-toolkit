@@ -4,64 +4,700 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAP Dev Hub: MCPs, Skills, Agents and Docs</title>
+<meta name="description" content="A curated index of MCP servers, skills, agents, and documentation for developers working with SAP CAP, UI5, Fiori, and HANA.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#5d6b7c;--line:#dde2e8;--accent:#0a6ed1;--chip:#e8f1fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#18202a;--text:#e8edf3;--muted:#9aa8b8;--line:#2a3544;--accent:#5eaaf5;--chip:#1d3047;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10151c;--card:#18202a;--text:#e8edf3;--muted:#9aa8b8;--line:#2a3544;--accent:#5eaaf5;--chip:#1d3047;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:1.6rem;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 20px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-h2{font-size:1.15rem;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.card a.t{color:var(--accent);font-weight:600;text-decoration:none;word-break:break-word}
-.card a.t:hover{text-decoration:underline}
-.card p{margin:0;color:var(--muted);font-size:.9rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.tag{background:var(--chip);color:var(--accent);font-size:.72rem;padding:2px 8px;border-radius:999px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin:0}
-.snip{position:relative}
-.snip button{position:absolute;top:8px;right:8px}
-.empty{color:var(--muted);display:none}
-footer{margin-top:32px;color:var(--muted);font-size:.8rem}
+/* Hallmark · shape: Index-First · genre: modern-minimal · theme: Cobalt (deal 1/3, seed sap-developer-hub-resource-89cc·cb1ea85f·2026-12-07·r0) · redesign: full
+ * hero: Banner (index-led, setup panel as the actionable object) · nav: edge-aligned mast · footer: colophon · imagery: none (product/code is the material) · signature: graphite mcp.json setup panel with a keycap Copy control
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_pass H_pass E_pass S_pass R_pass V_pass · weakest: H (index-led hero keeps copy tight), kept subhead + setup above fold */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --max: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+/* Base */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  min-width: 320px;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.22em; }
+a:hover { text-decoration-color: var(--color-accent); color: var(--color-accent-deep); }
+code, pre { font-family: var(--font-outlier); }
+pre { margin: 0; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+h1 { font-weight: 600; line-height: 1.0; font-size: clamp(2.6rem, 6vw, 4.8rem); max-width: 20ch; overflow-wrap: break-word; }
+h2 { font-weight: 600; line-height: 1.1; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+.lead { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.7; color: var(--color-ink-2); max-width: 62ch; }
+.meta {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Layout */
+.wrap { width: min(100% - (var(--gutter) * 2), var(--max)); margin-inline: auto; }
+.mast {
+  padding: var(--space-lg) 0 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+.mast-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.wordmark-mark {
+  width: 10px; height: 10px;
+  background: var(--color-accent);
+  border-radius: 2px 1px 2px 1px;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 4px var(--color-accent-wash);
+}
+.mast-meta { color: var(--color-muted); font-size: 0.76rem; font-family: var(--font-outlier); font-weight: 400; }
+
+.hero {
+  padding: var(--space-xl) 0 var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-xl) var(--space-2xl);
+  align-items: end;
+}
+.hero-copy { min-width: 0; padding-bottom: var(--space-xs); }
+.eyeline {
+  font-family: var(--font-outlier);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.eyeline span + span::before {
+  content: "";
+  display: inline-block;
+  width: 3px; height: 3px;
+  background: var(--color-rule-2);
+  border-radius: 50%;
+  margin-right: var(--space-md);
+  vertical-align: middle;
+}
+.hero h1 { margin-bottom: var(--space-lg); }
+.hero .lead { margin-bottom: 0; }
+
+.setup {
+  min-width: 0;
+  background: var(--color-graphite);
+  color: var(--color-graphite-ink);
+  border: 1px solid var(--color-graphite-2);
+  border-radius: 10px 4px 10px 4px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+@supports (corner-shape: bevel) {
+  .setup { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; }
+}
+.setup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-graphite-rule);
+  background: var(--color-graphite-2);
+  flex-wrap: wrap;
+}
+.setup-head-left { min-width: 0; }
+.setup-head-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.setup-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-graphite-ink);
+  letter-spacing: 0;
+}
+.setup-file {
+  font-family: var(--font-outlier);
+  font-size: 0.78rem;
+  color: var(--color-graphite-muted);
+  margin-top: var(--space-2xs);
+}
+.mode-switch {
+  display: inline-flex;
+  gap: var(--space-3xs);
+  padding: var(--space-2xs);
+  background: var(--color-graphite-deep);
+  border: 1px solid var(--color-graphite-rule);
+  border-radius: 8px;
+}
+.mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-graphite-muted);
+  font: 500 0.74rem/1 var(--font-display);
+  padding: 0 var(--space-sm);
+  min-height: 32px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.mode-btn:hover { color: var(--color-graphite-ink); }
+.mode-btn:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+.mode-btn[aria-checked="true"] {
+  background: transparent;
+  color: var(--color-graphite-ink);
+  border-color: var(--color-graphite-muted);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) { .mode-btn { transition: none; } }
+.setup pre {
+  padding: var(--space-md) var(--space-md) var(--space-md);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--color-graphite-ink);
+  margin: 0;
+  min-width: 0;
+}
+.setup code { color: inherit; font-family: inherit; }
+.setup-foot {
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  border-top: 1px solid var(--color-graphite-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.setup-note {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--color-graphite-muted);
+  max-width: 62ch;
+  overflow-wrap: break-word;
+}
+.setup-note code {
+  font-size: 0.78rem;
+  color: var(--color-graphite-ink);
+  background: var(--color-graphite-code-bg);
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: 4px;
+}
+
+/* Keycap button */
+.key {
+  appearance: none;
+  border: 1px solid var(--color-rule-2);
+  border-radius: 6px;
+  padding: 0 var(--space-md);
+  min-height: 40px;
+  background: var(--color-key-face);
+  color: var(--color-ink);
+  font: 500 0.84rem/1 var(--font-display);
+  letter-spacing: 0;
+  box-shadow: var(--shadow-key);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  white-space: nowrap;
+}
+.key:hover { transform: translateY(-1px); }
+.key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.key:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.key:disabled, .key[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+  .key:hover, .key:active { transform: none; }
+}
+.key--on-graphite {
+  background: var(--color-graphite-surface);
+  color: var(--color-graphite-ink);
+  border-color: var(--color-graphite-edge);
+  box-shadow: 0 3px 0 0 var(--color-graphite-shadow), 0 6px 8px -4px var(--color-graphite-shadow-deep), inset 0 1px 0 var(--color-graphite-inset);
+}
+.key--on-graphite:hover { background: var(--color-graphite-surface-hover); }
+.key--on-graphite:active { box-shadow: inset 0 1px 2px var(--color-graphite-press); }
+
+/* Controls / filter bar */
+.controls {
+  padding: var(--space-lg) 0 0;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: color-mix(in oklch, var(--color-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .controls { background: var(--color-paper); }
+}
+.controls-inner {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.search-wrap {
+  flex: 1 1 280px;
+  max-width: 520px;
+  min-width: 0;
+}
+.search-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-bottom: var(--space-xs);
+}
+.search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  font: 400 0.94rem/1.4 var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-2);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--color-rule);
+  transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.search-input::placeholder { color: var(--color-placeholder); }
+.search-input:hover { border-color: var(--color-border-hover); }
+.search-input:disabled { opacity: 0.55; cursor: not-allowed; background: var(--color-paper-2); }
+.search-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-accent);
+}
+@media (prefers-reduced-motion: reduce) { .search-input { transition: none; } }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  align-items: flex-end;
+}
+ .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.chip {
+  appearance: none;
+  border: 1px solid var(--color-rule-2);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  padding: 0 var(--space-sm);
+  min-height: 38px;
+  border-radius: 999px;
+  font: 500 0.8rem/1 var(--font-display);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.chip:hover { border-color: var(--color-chip-hover); color: var(--color-ink); }
+.chip:active { transform: translateY(1px); }
+.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.chip:disabled, .chip[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.chip[aria-pressed="true"] {
+  background: var(--color-accent-wash);
+  border-color: var(--color-accent-mid);
+  color: var(--color-accent-deep);
+  box-shadow: inset 0 0 0 1px var(--color-accent-mid);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip { transition: none; }
+  .chip:active { transform: none; }
+}
+.result-count {
+  font-family: var(--font-outlier);
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding-left: var(--space-2xs);
+}
+
+/* Index sections */
+.index { padding: var(--space-xs) 0 var(--space-xl); }
+.group { padding: var(--space-xl) 0 0; }
+.group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+  gap: var(--space-xs) var(--space-lg);
+  align-items: end;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule-2);
+  margin-bottom: 0;
+}
+.group-head h2 { min-width: 0; }
+.group-desc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.group-count {
+  font-family: var(--font-outlier);
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  justify-self: end;
+  align-self: end;
+}
+.resource-list { list-style: none; margin: 0; padding: 0; }
+.resource {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr) auto;
+  gap: var(--space-xs) var(--space-lg);
+  align-items: start;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 0;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+@media (hover: hover) {
+  .resource:hover { background: color-mix(in oklab, var(--color-paper-2) 55%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resource { transition: none; }
+}
+.resource-main { min-width: 0; }
+.resource-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.resource-name:hover { color: var(--color-accent-deep); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.resource-name:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 3px; }
+.resource-url {
+  display: block;
+  margin-top: var(--space-xs);
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.resource-desc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+  min-width: 0;
+  padding-top: var(--space-3xs);
+}
+.resource-desc code {
+  font-size: 0.8em;
+  background: var(--color-paper-2);
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: 4px;
+  border: 1px solid var(--color-rule);
+}
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); justify-content: flex-end; padding-top: var(--space-3xs); min-width: 0; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-outlier);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1;
+  border: 1px solid var(--color-rule);
+  white-space: nowrap;
+}
+
+.empty-state {
+  display: none;
+  padding: var(--space-lg) 0 var(--space-xs);
+  color: var(--color-muted);
+  font-size: 0.94rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.empty-state.visible { display: block; }
+
+/* Footer */
+.site-footer {
+  padding: var(--space-2xl) 0 var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+  margin-top: var(--space-xl);
+  position: relative;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 160px;
+  height: 2px;
+  background: var(--color-accent);
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-xl) var(--space-2xl);
+  align-items: end;
+}
+.footer-left { min-width: 0; }
+.footer-kicker {
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.01em;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: var(--space-md);
+}
+.footer-note {
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+  max-width: 72ch;
+}
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.footer-links {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.footer-links a { color: var(--color-muted); text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
+.footer-links a:hover { color: var(--color-accent-deep); text-decoration: underline; }
+.footer-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 3px; }
+.footer-credit {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.credit-label {
+  color: var(--color-muted);
+}
+.credit-name {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent-mid);
+  padding-bottom: var(--space-3xs);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.credit-name:hover { color: var(--color-accent-deep); border-color: var(--color-accent); }
+.credit-name:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a, .credit-name { transition: none; }
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .setup { max-width: 860px; }
+}
+@media (max-width: 900px) {
+  .resource { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .tags { justify-content: flex-start; padding-top: var(--space-2xs); }
+  .group-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .group-count { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .mast-top { padding-bottom: var(--space-md); }
+  .hero { padding: var(--space-xl) 0 var(--space-lg); }
+  .controls { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--color-paper); }
+  .controls-inner { align-items: stretch; }
+  .search-wrap { max-width: none; }
+  .filters { width: 100%; justify-content: space-between; }
+  .setup pre { font-size: 0.72rem; padding: var(--space-md); line-height: 1.7; }
+  .setup-head { padding: var(--space-sm) var(--space-md); }
+  .setup-head-right { width: 100%; justify-content: space-between; margin-left: 0; }
+  .setup-foot { padding: var(--space-sm) var(--space-md) var(--space-md); }
+  .group { padding: var(--space-lg) 0 0; }
+  .resource { padding: var(--space-sm) 0; }
+  .resource-url { font-size: 0.68rem; line-height: 1.6; word-break: break-all; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .footer-right { align-items: flex-start; }
+  .footer-links { justify-content: flex-start; }
+  .footer-credit { justify-content: flex-start; }
+}
+@media (max-width: 420px) {
+  .mode-switch { width: 100%; }
+  .mode-btn { flex: 1 1 0; text-align: center; }
+  .key { width: 100%; justify-content: center; }
+  .setup-head-right { flex-direction: column; align-items: stretch; }
+  .eyeline { gap: var(--space-xs); }
+  .eyeline span + span::before { margin-right: var(--space-xs); }
+  h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); max-width: 12ch; }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>SAP Dev Hub</h1>
-<p class="sub">MCPs, skills, agents and documentation for developers working with CAP, UI5, Fiori and HANA.</p>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-top">
+        <a class="wordmark" href="#top" aria-label="SAP Dev Hub home">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>SAP Dev Hub</span>
+        </a>
+        <p class="mast-meta">Developer resource index</p>
+      </div>
 
-<div class="bar">
-<input type="search" id="q" placeholder="Search (e.g. cap, hana, linter...)" aria-label="Search">
-<div class="chips" id="chips"></div>
-</div>
+      <div class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyeline" aria-label="Resource summary">
+            <span>26 resources</span>
+            <span>4 categories</span>
+            <span>CAP, UI5, Fiori, HANA</span>
+          </p>
+          <h1>Build SAP apps with the right tools.</h1>
+          <p class="lead">MCP servers, skills, agents, and docs for CAP, UI5, Fiori, and HANA.</p>
+        </div>
 
-<h2>Quick setup (mcp.json)</h2>
-<div class="snip"><button class="chip" id="copy">Copy</button>
-<pre id="cfg">{
-  "mcpServers": {
-    "cds-mcp":  { "command": "npx", "args": ["-y", "@cap-js/mcp-server"] },
-    "ui5":      { "command": "npx", "args": ["-y", "@ui5/mcp-server"] },
-    "fiori-mcp":{ "command": "npx", "args": ["--yes", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"] },
-    "hana-cli": { "command": "npx", "args": ["-y", "-p", "hana-cli", "hana-cli-mcp"] }
+        <div class="setup" aria-labelledby="setup-title">
+          <div class="setup-head">
+            <div class="setup-head-left">
+              <p class="setup-title" id="setup-title">Quick setup</p>
+              <p class="setup-file" id="setup-file">opencode.json</p>
+            </div>
+            <div class="setup-head-right">
+              <div class="mode-switch" role="radiogroup" aria-label="Setup format">
+                <button class="mode-btn" type="button" role="radio" aria-checked="true" data-mode="opencode">OpenCode</button>
+                <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="claude">Claude Code</button>
+              </div>
+              <button class="key key--on-graphite" id="copy" type="button" aria-label="Copy configuration">Copy config</button>
+            </div>
+          </div>
+          <pre id="cfg" tabindex="0" aria-label="OpenCode configuration"><code id="cfg-code">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cds-mcp":   { "type": "local", "command": ["npx", "-y", "@cap-js/mcp-server"] },
+      "ui5":       { "type": "local", "command": ["npx", "-y", "@ui5/mcp-server"] },
+      "fiori-mcp": { "type": "local", "command": ["npx", "--yes", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"] },
+      "hana-cli":  { "type": "local", "command": ["npx", "-y", "-p", "hana-cli", "hana-cli-mcp"] }
+    }
   }
-}</pre></div>
-<p class="sub" style="margin-top:8px">Claude Code: <code>claude mcp add cds-mcp -- npx -y @cap-js/mcp-server</code>. hana-cli reads its connection from <code>default-env.json</code> (use <code>hana-cli connect</code>).</p>
+}</code></pre>
+          <div class="setup-foot" id="setup-foot">
+            <p class="setup-note" data-mode-note="opencode">OpenCode: <code>opencode mcp add cds-mcp -- npx -y @cap-js/mcp-server</code></p>
+            <p class="setup-note" data-mode-note="opencode">Then run <code>opencode mcp list</code> or use <code>/mcps</code> in OpenCode to connect.</p>
+            <p class="setup-note" data-mode-note="claude" hidden>Claude Code: <code>claude mcp add cds-mcp -- npx -y @cap-js/mcp-server</code></p>
+            <p class="setup-note">hana-cli reads its connection from <code>default-env.json</code> (use <code>hana-cli connect</code>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<div id="out"></div>
-<p class="empty" id="empty">No results.</p>
+  <div class="controls" aria-label="Index filters">
+    <div class="wrap">
+      <div class="controls-inner">
+        <div class="search-wrap">
+          <label class="search-label" for="q">Search the index</label>
+          <input class="search-input" type="search" id="q" placeholder="Search by name, description, or tag (e.g. cap, hana, linter)" aria-label="Search resources" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="filters">
+          <div class="chips" id="chips" aria-label="Filter by category"></div>
+          <span class="result-count" id="result-count" aria-live="polite">26 resources</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<footer>Links checked in December 2026. Always check each repository README for versions and changes. - Developed by Caroline Fabri</footer>
-</main>
+  <main class="index" id="index">
+    <div class="wrap">
+      <div id="out"></div>
+      <p class="empty-state" id="empty">No resources match this search. Try a different name, tag, or category.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <p class="footer-kicker">SAP Dev Hub / resource index</p>
+        <p class="footer-brand">Build with the right SAP tools.</p>
+        <p class="footer-note">Links checked in December 2026. Always check each repository README for versions and changes.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-links" aria-label="Page links">
+          <a href="#top">Back to top</a>
+          <a href="https://github.com/cap-js/mcp-server" target="_blank" rel="noopener noreferrer">CAP MCP</a>
+          <a href="https://cap.cloud.sap/docs/" target="_blank" rel="noopener noreferrer">CAP docs</a>
+        </div>
+        <p class="footer-credit">
+          <span class="credit-label">Developed by</span>
+          <span class="credit-name">Caroline Fabri</span>
+        </p>
+      </div>
+    </div>
+  </footer>
 <script>
 var D=[
 ["MCP","CAP MCP Server","https://github.com/cap-js/mcp-server","Searches CDS models and the CAP documentation (Node.js and Java). Package @cap-js/mcp-server.",["CAP"]],
@@ -91,17 +727,138 @@ var D=[
 ["Docs","SAP Community","https://community.sap.com","Blogs, questions and announcements. Follow the CAP, UI5, Fiori and HANA tags.",["General"]],
 ["Docs","Model Context Protocol","https://modelcontextprotocol.io","MCP specification and SDKs.",["General"]]
 ];
-var T=["MCP","Skills","Agents","Docs"],L={MCP:"MCP servers",Skills:"Skills and plugins",Agents:"Agents",Docs:"Documentation and repositories"};
-var f="All",chips=document.getElementById("chips"),out=document.getElementById("out"),q=document.getElementById("q"),em=document.getElementById("empty");
-["All"].concat(T).forEach(function(n){var b=document.createElement("button");b.className="chip";b.textContent=n;b.setAttribute("aria-pressed",n===f);b.onclick=function(){f=n;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.textContent===f)});r()};chips.appendChild(b)});
-function r(){var s=q.value.toLowerCase(),h="",n=0;
-T.forEach(function(t){if(f!=="All"&&f!==t)return;
-var it=D.filter(function(d){return d[0]===t&&(d[1]+" "+d[3]+" "+d[4].join(" ")).toLowerCase().indexOf(s)>-1});
-if(!it.length)return;n+=it.length;
-h+="<h2>"+L[t]+"</h2><div class='grid'>"+it.map(function(d){return "<div class='card'><a class='t' href='"+d[2]+"' target='_blank' rel='noopener noreferrer'>"+d[1]+"</a><p>"+d[3]+"</p><div class='tags'>"+d[4].map(function(x){return "<span class='tag'>"+x+"</span>"}).join("")+"</div></div>"}).join("")+"</div>"});
-out.innerHTML=h;em.style.display=n?"none":"block"}
-q.oninput=r;r();
-document.getElementById("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText(document.getElementById("cfg").textContent).then(function(){b.textContent="Copied"},function(){b.textContent="Select and copy"})}catch(e){b.textContent="Select and copy"}setTimeout(function(){b.textContent="Copy"},1800)};
+var T=["MCP","Skills","Agents","Docs"];
+var L={MCP:"MCP servers",Skills:"Skills and plugins",Agents:"Agents",Docs:"Documentation and repositories"};
+var S={MCP:"Connect AI clients to SAP tooling and data.",Skills:"Reusable instructions and plugins for agent workflows.",Agents:"Prebuilt agent setups for SAP development tasks.",Docs:"Official references, samples, and learning material."};
+var f="All";
+var chips=document.getElementById("chips");
+var out=document.getElementById("out");
+var q=document.getElementById("q");
+var em=document.getElementById("empty");
+var rc=document.getElementById("result-count");
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function host(u){return u.replace(/^https?:\/\//,"").replace(/\/$/,"")}
+["All"].concat(T).forEach(function(n){
+  var b=document.createElement("button");
+  b.className="chip";
+  b.type="button";
+  b.textContent=n;
+  b.setAttribute("aria-pressed",n===f);
+  b.onclick=function(){
+    f=n;
+    [].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.textContent===f)});
+    r();
+  };
+  chips.appendChild(b);
+});
+
+function r(){
+  var s=q.value.toLowerCase().trim();
+  var h="";
+  var n=0;
+  T.forEach(function(t){
+    if(f!=="All"&&f!==t) return;
+    var it=D.filter(function(d){
+      var hay=(d[1]+" "+d[3]+" "+d[4].join(" ")+" "+d[2]).toLowerCase();
+      return d[0]===t && hay.indexOf(s)>-1;
+    });
+    if(!it.length) return;
+    n+=it.length;
+    h+='<section class="group" aria-labelledby="g-'+t.toLowerCase()+'">';
+    h+='<div class="group-head">';
+    h+='<h2 id="g-'+t.toLowerCase()+'">'+L[t]+'</h2>';
+    h+='<p class="group-desc">'+S[t]+'</p>';
+    h+='<span class="group-count">'+it.length+' item'+(it.length===1?'':'s')+'</span>';
+    h+='</div><ul class="resource-list">';
+    h+=it.map(function(d){
+      return '<li class="resource">'
+        +'<div class="resource-main">'
+          +'<a class="resource-name" href="'+esc(d[2])+'" target="_blank" rel="noopener noreferrer">'+esc(d[1])+'</a>'
+          +'<span class="resource-url">'+esc(host(d[2]))+'</span>'
+        +'</div>'
+        +'<p class="resource-desc">'+d[3]+'</p>'
+        +'<div class="tags">'+d[4].map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join("")+'</div>'
+      +'</li>';
+    }).join("");
+    h+='</ul></section>';
+  });
+  out.innerHTML=h;
+  em.className="empty-state"+(n?"":" visible");
+  rc.textContent=n+" resource"+(n===1?"":"s")+(f!=="All"||s?" shown":"");
+}
+q.addEventListener("input",r);
+r();
+
+var CONFIGS={
+  opencode:{
+    file:"opencode.json",
+    label:"OpenCode configuration",
+    config:'{\n  "$schema": "https://opencode.ai/config.json",\n  "mcp": {\n    "servers": {\n      "cds-mcp":   { "type": "local", "command": ["npx", "-y", "@cap-js/mcp-server"] },\n      "ui5":       { "type": "local", "command": ["npx", "-y", "@ui5/mcp-server"] },\n      "fiori-mcp": { "type": "local", "command": ["npx", "--yes", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"] },\n      "hana-cli":  { "type": "local", "command": ["npx", "-y", "-p", "hana-cli", "hana-cli-mcp"] }\n    }\n  }\n}'
+  },
+  claude:{
+    file:"mcp.json",
+    label:"Claude Code configuration",
+    config:'{\n  "mcpServers": {\n    "cds-mcp":  { "command": "npx", "args": ["-y", "@cap-js/mcp-server"] },\n    "ui5":      { "command": "npx", "args": ["-y", "@ui5/mcp-server"] },\n    "fiori-mcp":{ "command": "npx", "args": ["--yes", "@sap-ux/fiori-mcp-server@latest", "fiori-mcp"] },\n    "hana-cli": { "command": "npx", "args": ["-y", "-p", "hana-cli", "hana-cli-mcp"] }\n  }\n}'
+  }
+};
+var currentMode="opencode";
+var cfg=document.getElementById("cfg");
+var cfgCode=document.getElementById("cfg-code");
+var setupFile=document.getElementById("setup-file");
+var copyBtn=document.getElementById("copy");
+var modeBtns=[].slice.call(document.querySelectorAll(".mode-btn[data-mode]"));
+
+function setMode(mode){
+  currentMode=mode;
+  var c=CONFIGS[mode];
+  cfgCode.textContent=c.config;
+  cfg.setAttribute("aria-label",c.label);
+  setupFile.textContent=c.file;
+  modeBtns.forEach(function(btn){
+    var on=btn.getAttribute("data-mode")===mode;
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+    btn.tabIndex = on ? 0 : -1;
+  });
+  [].forEach.call(document.querySelectorAll("[data-mode-note]"),function(note){
+    var show=note.getAttribute("data-mode-note")===mode;
+    note.hidden=!show;
+  });
+}
+modeBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){ setMode(btn.getAttribute("data-mode")); });
+  btn.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowRight" && e.key!=="ArrowLeft") return;
+    e.preventDefault();
+    var idx=modeBtns.indexOf(btn);
+    var next=e.key==="ArrowRight" ? idx+1 : idx-1;
+    if(next<0) next=modeBtns.length-1;
+    if(next>=modeBtns.length) next=0;
+    modeBtns[next].focus();
+    setMode(modeBtns[next].getAttribute("data-mode"));
+  });
+});
+setMode("opencode");
+
+copyBtn.onclick=function(){
+  var b=this;
+  var text=CONFIGS[currentMode].config;
+  function done(label){
+    b.textContent=label;
+    setTimeout(function(){b.textContent="Copy config";},1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done("Copied");},function(){fallback();});
+  } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done("Copied"); }
+    catch(e){ done("Select and copy"); }
+    document.body.removeChild(ta);
+  }
+};
 </script>
 </body>
 </html>
